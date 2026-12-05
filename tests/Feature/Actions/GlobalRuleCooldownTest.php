@@ -28,6 +28,7 @@ function winningPosition(string $symbol): Position
 
     PriceSnapshot::create([
         'symbol' => $symbol,
+        'ibkr_con_id' => $position->ibkr_con_id,
         'price' => '120.00',
         'currency' => 'USD',
         'source' => 'ibkr',

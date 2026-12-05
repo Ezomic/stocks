@@ -16,10 +16,11 @@ beforeEach(function (): void {
     fakeIbkrAuth();
 });
 
-function triggeringSnapshot(string $symbol): void
+function triggeringSnapshot(string $symbol, string $conid): void
 {
     PriceSnapshot::create([
         'symbol' => $symbol,
+        'ibkr_con_id' => $conid,
         'price' => '150.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -44,7 +45,7 @@ it('does not evaluate rules for a position belonging to another account mode', f
         'cooldown_minutes' => 60,
     ]);
 
-    triggeringSnapshot('LIVE');
+    triggeringSnapshot('LIVE', '111');
 
     app(EvaluateRulesAction::class)->handle();
 
@@ -67,7 +68,7 @@ it('does not evaluate rules for a position belonging to another broker account',
         'cooldown_minutes' => 60,
     ]);
 
-    triggeringSnapshot('OTHER');
+    triggeringSnapshot('OTHER', '222');
 
     app(EvaluateRulesAction::class)->handle();
 
@@ -91,7 +92,7 @@ it('evaluates rules for a position on the active account', function (): void {
         'cooldown_minutes' => 60,
     ]);
 
-    triggeringSnapshot('ACTIVE');
+    triggeringSnapshot('ACTIVE', '333');
 
     app(EvaluateRulesAction::class)->handle();
 
@@ -118,6 +119,7 @@ it('does not sync prices for positions outside the active account', function ():
     app(SyncPricesAction::class)->handle();
 
     expect(PriceSnapshot::where('symbol', 'MINE')->count())->toBe(1)
+        ->and(PriceSnapshot::where('symbol', 'MINE')->sole()->ibkr_con_id)->toBe('444')
         ->and(PriceSnapshot::where('symbol', 'THEIRS')->count())->toBe(0);
 });
 

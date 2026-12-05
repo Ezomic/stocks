@@ -27,6 +27,6 @@ class WatchlistItem extends Model
     /** @return HasOne<PriceSnapshot, $this> */
     public function latestSnapshot(): HasOne
     {
-        return $this->hasOne(PriceSnapshot::class, 'symbol', 'symbol')->latestOfMany('fetched_at');
+        return $this->hasOne(PriceSnapshot::class, 'ibkr_con_id', 'ibkr_con_id')->latestOfMany('fetched_at');
     }
 }

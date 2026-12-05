@@ -30,6 +30,7 @@ function priceAt(string $price, int $minutesAgo = 0): void
 {
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => $price,
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -105,10 +106,10 @@ it('follows the peak upward so the trigger rises with the price', function (): v
     $rule = trailingRule($this->position);
 
     priceAt('120.00', 60);
-    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('AAPL')))->toBe(108.0);
+    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('265598')))->toBe(108.0);
 
     priceAt('200.00', 30);
-    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('AAPL')))->toBe(180.0);
+    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('265598')))->toBe(180.0);
 });
 
 it('never lowers the trigger when the price falls back', function (): void {
@@ -117,7 +118,7 @@ it('never lowers the trigger when the price falls back', function (): void {
     priceAt('200.00', 60);
     priceAt('150.00', 0);
 
-    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('AAPL')))->toBe(180.0);
+    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('265598')))->toBe(180.0);
 });
 
 it('leaves a fixed stop measured from the entry price', function (): void {
@@ -130,7 +131,7 @@ it('leaves a fixed stop measured from the entry price', function (): void {
 
     priceAt('200.00', 30);
 
-    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('AAPL')))->toBe(90.0);
+    expect($rule->stopLossPrice($this->position, PriceSnapshot::peakFor('265598')))->toBe(90.0);
 });
 
 it('does not fire a trailing stop with no price history to peak against', function (): void {
@@ -216,13 +217,13 @@ it('ignores a peak from before the position was opened', function (): void {
     trailingRule($position);
 
     // Watched at 120 before buying at 100. A 10% trail off 120 would sit at 108.
-    PriceSnapshot::create(['symbol' => 'ACME', 'price' => '120.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now()->subHour()]);
-    PriceSnapshot::create(['symbol' => 'ACME', 'price' => '100.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now()]);
+    PriceSnapshot::create(['symbol' => 'ACME', 'ibkr_con_id' => '1001', 'price' => '120.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now()->subHour()]);
+    PriceSnapshot::create(['symbol' => 'ACME', 'ibkr_con_id' => '1001', 'price' => '100.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now()]);
 
     app(EvaluateRulesAction::class)->handle();
 
     expect(Order::count())->toBe(0)
-        ->and(PriceSnapshot::peakFor('ACME', $position->enteredAt()))->toBe(100.0);
+        ->and(PriceSnapshot::peakFor('1001', $position->enteredAt()))->toBe(100.0);
 });
 
 it('starts the peak again from the latest filled buy', function (): void {
@@ -244,5 +245,5 @@ it('starts the peak again from the latest filled buy', function (): void {
 
     // Off 150 the stop would be 135 and fire; off the 105 seen since the buy it is 94.50.
     expect(Order::where('side', 'sell')->count())->toBe(0)
-        ->and(PriceSnapshot::peakFor('AAPL', $this->position->enteredAt()))->toBe(105.0);
+        ->and(PriceSnapshot::peakFor('265598', $this->position->enteredAt()))->toBe(105.0);
 });

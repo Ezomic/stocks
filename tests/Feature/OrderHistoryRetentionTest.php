@@ -98,6 +98,7 @@ it('keeps evaluating rules when an orphaned order is still open', function (): v
 
     PriceSnapshot::create([
         'symbol' => 'TSLA',
+        'ibkr_con_id' => '76792991',
         'price' => '150.00',
         'currency' => 'USD',
         'source' => 'ibkr',

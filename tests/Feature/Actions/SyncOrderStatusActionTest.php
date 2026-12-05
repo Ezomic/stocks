@@ -130,6 +130,7 @@ it('does not sell the same holding again after the sell has filled', function ()
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '115.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -168,6 +169,7 @@ it('skips a position that still has an order in flight', function (): void {
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '115.00',
         'currency' => 'USD',
         'source' => 'ibkr',

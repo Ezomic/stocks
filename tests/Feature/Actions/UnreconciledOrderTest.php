@@ -111,6 +111,7 @@ it('lets the position be traded again once the order is out of flight', function
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '120.00',
         'currency' => 'USD',
         'source' => 'ibkr',

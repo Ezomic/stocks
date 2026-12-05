@@ -31,6 +31,7 @@ beforeEach(function (): void {
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '120.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -102,6 +103,7 @@ function freshSnapshot(): void
 {
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '120.00',
         'currency' => 'USD',
         'source' => 'ibkr',
