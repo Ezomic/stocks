@@ -128,8 +128,9 @@ class EvaluateRulesAction
 
                 // An order sent into a closed market does not execute, and until it is
                 // reconciled it also blocks this position from being evaluated at all. An
-                // alert has no such problem, so it is not gated on the venue being open.
-                if (! $rule->alertsOnly() && $this->marketHours->isOpen($position) === false) {
+                // alert has no such problem, so it is not gated on the venue being open. Hours
+                // that could not be read count as closed: a market order is the wrong default.
+                if (! $rule->alertsOnly() && $this->marketHours->isOpen($position) !== true) {
                     return;
                 }
 

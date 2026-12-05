@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Http;
 
 beforeEach(function (): void {
     Http::preventStrayRequests();
+    fakeMarketOpen();
 
     $this->position = Position::factory()->create([
         'symbol' => 'AAPL',

@@ -14,6 +14,7 @@ use Tests\Support\IbkrFakeResponses;
 beforeEach(function (): void {
     Http::preventStrayRequests();
     fakeIbkrAuth();
+    fakeMarketOpen();
 });
 
 /** @param array<string, mixed> $overrides */
