@@ -24,11 +24,13 @@ function heldPosition(string $symbol, string $currency, string $avgBuy, string $
         'currency' => $currency,
         'avg_buy_price' => $avgBuy,
         'quantity' => $quantity,
+        'ibkr_con_id' => (string) crc32($symbol),
     ]);
 
     if ($price !== null) {
         PriceSnapshot::create([
             'symbol' => $symbol,
+            'ibkr_con_id' => $position->ibkr_con_id,
             'price' => $price,
             'currency' => $currency,
             'source' => 'ibkr',

@@ -41,6 +41,7 @@ function winningPrice(): void
 {
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '150.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -117,6 +118,7 @@ it('reports a step too small to express instead of doing nothing quietly', funct
 
     PriceSnapshot::create([
         'symbol' => 'TINY',
+        'ibkr_con_id' => '111',
         'price' => '150.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -151,7 +153,7 @@ it('works down the position one step per cooldown', function (): void {
     // Inside the cooldown nothing more goes out.
     $this->travel(10)->minutes();
     PriceSnapshot::create([
-        'symbol' => 'AAPL', 'price' => '150.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now(),
+        'symbol' => 'AAPL', 'ibkr_con_id' => '265598', 'price' => '150.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now(),
     ]);
     app(EvaluateRulesAction::class)->handle();
 

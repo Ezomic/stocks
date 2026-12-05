@@ -80,7 +80,7 @@ class OrderStatusChanged extends Notification implements ShouldQueue
             return trim($currency.' '.$this->order->fill_price).' (filled)';
         }
 
-        $snapshot = $this->order->symbol === null ? null : PriceSnapshot::latestFor($this->order->symbol);
+        $snapshot = $position instanceof Position ? PriceSnapshot::latestFor($position->ibkr_con_id) : null;
 
         return $snapshot === null
             ? 'unknown'

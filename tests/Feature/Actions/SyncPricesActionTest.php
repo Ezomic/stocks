@@ -24,9 +24,11 @@ it('stores a snapshot for every position it gets a price for', function (): void
     app(SyncPricesAction::class)->handle();
 
     expect(PriceSnapshot::count())->toBe(2)
-        ->and((float) PriceSnapshot::latestFor('AAPL')->price)->toBe(118.40)
-        ->and((float) PriceSnapshot::latestFor('TSLA')->price)->toBe(183.10)
-        ->and(PriceSnapshot::latestFor('AAPL')->source)->toBe('ibkr');
+        ->and((float) PriceSnapshot::latestFor('265598')->price)->toBe(118.40)
+        ->and((float) PriceSnapshot::latestFor('76792991')->price)->toBe(183.10)
+        ->and(PriceSnapshot::latestFor('265598')->source)->toBe('ibkr')
+        ->and(PriceSnapshot::where('symbol', 'AAPL')->sole()->ibkr_con_id)->toBe('265598')
+        ->and(PriceSnapshot::where('symbol', 'TSLA')->sole()->ibkr_con_id)->toBe('76792991');
 });
 
 it('retries once when the first call comes back without prices', function (): void {
@@ -40,7 +42,7 @@ it('retries once when the first call comes back without prices', function (): vo
     app(SyncPricesAction::class)->handle();
 
     expect(PriceSnapshot::count())->toBe(1)
-        ->and((float) PriceSnapshot::latestFor('AAPL')->price)->toBe(118.40);
+        ->and((float) PriceSnapshot::latestFor('265598')->price)->toBe(118.40);
 
     Http::assertSentCount(2);
 });
@@ -64,7 +66,7 @@ it('skips a position the gateway returned no price row for', function (): void {
 
     app(SyncPricesAction::class)->handle();
 
-    expect(PriceSnapshot::where('symbol', 'AAPL')->count())->toBe(1)
+    expect(PriceSnapshot::where('symbol', 'AAPL')->sole()->ibkr_con_id)->toBe('265598')
         ->and(PriceSnapshot::where('symbol', 'TSLA')->count())->toBe(0);
 });
 
@@ -95,7 +97,8 @@ it('asks in batches of fifty conids', function (): void {
 
     app(SyncPricesAction::class)->handle();
 
-    expect(PriceSnapshot::count())->toBe(60);
+    expect(PriceSnapshot::count())->toBe(60)
+        ->and(PriceSnapshot::where('symbol', 'SYM60')->sole()->ibkr_con_id)->toBe('60');
 
     Http::assertSentCount(2);
     Http::assertSent(function ($request): bool {
@@ -122,7 +125,7 @@ it('records the position currency on the snapshot', function (): void {
 
     app(SyncPricesAction::class)->handle();
 
-    expect(PriceSnapshot::latestFor('ASML')->currency)->toBe('EUR');
+    expect(PriceSnapshot::latestFor('265598')->currency)->toBe('EUR');
 });
 
 it('never stores a price IBKR prefixed as prior close or halted', function (string $value): void {
@@ -137,5 +140,5 @@ it('never stores a price IBKR prefixed as prior close or halted', function (stri
     app(SyncPricesAction::class)->handle();
 
     expect(PriceSnapshot::where('symbol', 'AAPL')->count())->toBe(0)
-        ->and((float) PriceSnapshot::latestFor('TSLA')->price)->toBe(183.10);
+        ->and((float) PriceSnapshot::latestFor('76792991')->price)->toBe(183.10);
 })->with(['halted' => 'H182.40', 'prior close' => 'C182.40', 'zero' => '0', 'negative' => '-1.00', 'empty' => '']);

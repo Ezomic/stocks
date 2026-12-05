@@ -35,6 +35,7 @@ function priceNow(string $price): void
 {
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => $price,
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -140,7 +141,7 @@ it('still trades the long positions alongside it', function (): void {
 
     priceNow('75.00');
     PriceSnapshot::create([
-        'symbol' => 'TSLA', 'price' => '150.00', 'currency' => 'USD',
+        'symbol' => 'TSLA', 'ibkr_con_id' => '76792991', 'price' => '150.00', 'currency' => 'USD',
         'source' => 'ibkr', 'fetched_at' => now(),
     ]);
 

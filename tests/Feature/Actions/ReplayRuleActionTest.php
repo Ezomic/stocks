@@ -20,6 +20,7 @@ beforeEach(function (): void {
         'avg_buy_price' => '100.00',
         'quantity' => '10',
         'currency' => 'USD',
+        'ibkr_con_id' => '265598',
     ]);
 });
 
@@ -29,6 +30,7 @@ function history(array $points): void
     foreach ($points as [$price, $minutesAgo]) {
         PriceSnapshot::create([
             'symbol' => 'AAPL',
+            'ibkr_con_id' => '265598',
             'price' => $price,
             'currency' => 'USD',
             'source' => 'ibkr',

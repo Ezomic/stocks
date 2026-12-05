@@ -87,7 +87,7 @@ it('does not hold on to a cached failure after a successful reauthentication', f
 
 it('loads the dashboard with one price query no matter how many positions exist', function (): void {
     fakeIbkrAuth();
-    Position::factory()->count(6)->create();
+    Position::factory()->count(6)->sequence(fn ($sequence): array => ['ibkr_con_id' => (string) ($sequence->index + 1)])->create();
 
     $this->actingAs(User::factory()->create());
 
@@ -98,7 +98,7 @@ it('loads the dashboard with one price query no matter how many positions exist'
 });
 
 it('loads the positions index with one price query no matter how many positions exist', function (): void {
-    Position::factory()->count(6)->create();
+    Position::factory()->count(6)->sequence(fn ($sequence): array => ['ibkr_con_id' => (string) ($sequence->index + 1)])->create();
 
     $this->actingAs(User::factory()->create());
 

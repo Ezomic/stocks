@@ -52,7 +52,7 @@ class PositionController extends Controller
 
     public function show(Position $position): View
     {
-        $snapshots = PriceSnapshot::where('symbol', $position->symbol)
+        $snapshots = PriceSnapshot::forContract($position->ibkr_con_id)
             ->orderByDesc('fetched_at')
             ->limit(288)
             ->get()
@@ -65,7 +65,7 @@ class PositionController extends Controller
 
         $rule = $position->activeRule(Rule::whereNull('position_id')->first());
         $enteredAt = $position->enteredAt();
-        $peakPrice = PriceSnapshot::peakFor($position->symbol, $enteredAt);
+        $peakPrice = PriceSnapshot::peakFor($position->ibkr_con_id, $enteredAt);
 
         return view('positions.show', [
             'position' => $position,
@@ -75,7 +75,7 @@ class PositionController extends Controller
             'gainPct' => $gainPct,
             'governingRule' => $rule,
             'peakPrice' => $peakPrice,
-            'peakSince' => PriceSnapshot::earliestFor($position->symbol, $enteredAt),
+            'peakSince' => PriceSnapshot::earliestFor($position->ibkr_con_id, $enteredAt),
             'stopLossPrice' => $rule?->stopLossPrice($position, $peakPrice),
             'takeProfitPrice' => $rule?->takeProfitPrice($position),
         ]);

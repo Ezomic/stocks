@@ -38,6 +38,7 @@ it('places a sell order when take-profit threshold is crossed', function (): voi
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '115.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -73,6 +74,7 @@ it('places a sell order when stop-loss threshold is crossed', function (): void 
 
     PriceSnapshot::create([
         'symbol' => 'TSLA',
+        'ibkr_con_id' => '76792991',
         'price' => '175.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -103,6 +105,7 @@ it('does not place an order when price is within thresholds', function (): void 
 
     PriceSnapshot::create([
         'symbol' => 'MSFT',
+        'ibkr_con_id' => '272093',
         'price' => '310.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -133,6 +136,7 @@ it('skips rule evaluation when the position is in cooldown', function (): void {
 
     PriceSnapshot::create([
         'symbol' => 'NVDA',
+        'ibkr_con_id' => '4815747',
         'price' => '120.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -166,6 +170,7 @@ it('falls back to the global rule when no position-level rule exists', function 
 
     PriceSnapshot::create([
         'symbol' => 'AMD',
+        'ibkr_con_id' => '4391',
         'price' => '115.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -218,6 +223,7 @@ it('never acts on a zero price, however far below the stop it looks', function (
 
     PriceSnapshot::create([
         'symbol' => 'TSLA',
+        'ibkr_con_id' => '76792991',
         'price' => '0.00',
         'currency' => 'USD',
         'source' => 'ibkr',

@@ -45,10 +45,11 @@ function buyRule(Position $position, array $overrides = []): Rule
     ], $overrides));
 }
 
-function marketPrice(string $price, string $symbol = 'AAPL'): void
+function marketPrice(string $price, string $symbol = 'AAPL', string $conid = '265598'): void
 {
     PriceSnapshot::create([
         'symbol' => $symbol,
+        'ibkr_con_id' => $conid,
         'price' => $price,
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -88,7 +89,7 @@ it('buys into a position that holds nothing at all', function (): void {
     ]);
 
     buyRule($exited, ['position_id' => $exited->id]);
-    marketPrice('75.00', 'EXIT');
+    marketPrice('75.00', 'EXIT', '111');
 
     app(EvaluateRulesAction::class)->handle();
 

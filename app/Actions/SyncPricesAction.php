@@ -47,6 +47,7 @@ class SyncPricesAction
 
                 PriceSnapshot::create([
                     'symbol' => $subject->symbol,
+                    'ibkr_con_id' => (string) $conid,
                     'price' => $price,
                     'currency' => $subject->currency,
                     'source' => 'ibkr',
