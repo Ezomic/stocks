@@ -15,6 +15,7 @@ use Tests\Support\IbkrFakeResponses;
 beforeEach(function (): void {
     Http::preventStrayRequests();
     fakeIbkrAuth();
+    fakeMarketOpen();
 
     $this->user = User::factory()->create();
     $this->position = Position::factory()->create([

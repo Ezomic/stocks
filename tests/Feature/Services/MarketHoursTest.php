@@ -171,7 +171,7 @@ it('places the order once the market is open', function (): void {
     expect(Order::count())->toBe(1);
 });
 
-it('still trades when the schedule is unknown, rather than freezing', function (): void {
+it('does not place an order when the schedule is unknown', function (): void {
     Http::fake([
         '*/iserver/contract/*/info' => Http::response(IbkrFakeResponses::authFailure(), 401),
         '*/iserver/account/*/orders' => Http::response(IbkrFakeResponses::orderPlaced(), 200),
@@ -191,7 +191,32 @@ it('still trades when the schedule is unknown, rather than freezing', function (
 
     app(EvaluateRulesAction::class)->handle();
 
-    expect(Order::count())->toBe(1);
+    expect(Order::count())->toBe(0)
+        ->and($this->position->fresh()->last_triggered_at)->toBeNull();
+});
+
+it('still alerts when the schedule is unknown, since an alert places nothing', function (): void {
+    Http::fake(['*/iserver/contract/*/info' => Http::response(IbkrFakeResponses::authFailure(), 401)]);
+
+    $user = User::factory()->create();
+    Notification::fake();
+
+    Rule::factory()->create([
+        'position_id' => $this->position->id,
+        'action' => 'notify',
+        'take_profit_pct' => '10.00',
+        'is_active' => true,
+        'cooldown_minutes' => 60,
+    ]);
+
+    PriceSnapshot::create([
+        'symbol' => 'AAPL', 'price' => '150.00', 'currency' => 'USD',
+        'source' => 'ibkr', 'fetched_at' => now(),
+    ]);
+
+    app(EvaluateRulesAction::class)->handle();
+
+    Notification::assertSentTo($user, ThresholdCrossed::class);
 });
 
 it('still alerts while the market is closed, since an alert places nothing', function (): void {

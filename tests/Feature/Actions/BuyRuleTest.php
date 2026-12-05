@@ -16,6 +16,7 @@ use Tests\Support\IbkrFakeResponses;
 beforeEach(function (): void {
     Http::preventStrayRequests();
     fakeIbkrAuth();
+    fakeMarketOpen();
     // Scoped to the placement endpoint so a test can still fake the order-status one:
     // Http::fake() merges stubs and the first matching pattern wins.
     Http::fake(['*/iserver/account/*/orders' => Http::response(IbkrFakeResponses::orderPlaced(), 200)]);

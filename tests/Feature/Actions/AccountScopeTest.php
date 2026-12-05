@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Http;
 beforeEach(function (): void {
     Http::preventStrayRequests();
     fakeIbkrAuth();
+    fakeMarketOpen();
 });
 
 function triggeringSnapshot(string $symbol): void
