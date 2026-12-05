@@ -180,11 +180,14 @@
             <p style="font-size:13px;color:var(--muted);margin:0;flex:1">
                 Your password is the only thing standing between the internet and an account that can place trades.
             </p>
-            <form method="POST" action="{{ route('two-factor.store') }}" style="margin:0">
-                @csrf
-                <button type="submit" class="btn btn-primary">Turn on</button>
-            </form>
         </div>
+        <form method="POST" action="{{ route('two-factor.store') }}"
+              style="display:flex;gap:8px;margin-top:12px">
+            @csrf
+            <input type="password" name="password" placeholder="Your password"
+                   autocomplete="current-password" style="flex:1">
+            <button type="submit" class="btn btn-primary">Turn on</button>
+        </form>
     @endif
 
     @if($twoFactorRecoveryCodes !== [])
