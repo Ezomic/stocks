@@ -34,6 +34,7 @@ beforeEach(function (): void {
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '150.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -77,7 +78,7 @@ it('lets a position trigger again in the simulation after clearing', function ()
     // Blocked while the simulated order stands in for the closed position.
     $this->travel(3)->hours();
     PriceSnapshot::create([
-        'symbol' => 'AAPL', 'price' => '150.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now(),
+        'symbol' => 'AAPL', 'ibkr_con_id' => '265598', 'price' => '150.00', 'currency' => 'USD', 'source' => 'ibkr', 'fetched_at' => now(),
     ]);
     app(EvaluateRulesAction::class)->handle();
     expect(Order::count())->toBe(1);

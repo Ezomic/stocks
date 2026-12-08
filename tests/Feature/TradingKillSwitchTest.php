@@ -33,6 +33,7 @@ beforeEach(function (): void {
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '120.00',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -81,7 +82,7 @@ it('keeps syncing prices and order statuses while paused', function (): void {
     app(SyncPricesAction::class)->handle();
     app(SyncOrderStatusAction::class)->handle();
 
-    expect(PriceSnapshot::where('price', '130.0000')->count())->toBe(1);
+    expect(PriceSnapshot::where('price', '130.0000')->sole()->ibkr_con_id)->toBe('265598');
 });
 
 it('toggles the switch from the settings page', function (): void {

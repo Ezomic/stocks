@@ -114,7 +114,7 @@ class EvaluateRulesAction
             ->whereNotIn('id', $positionsWithOpenOrders)
             ->get()
             ->each(function (Position $position) use ($globalRule, $blockingStatuses) {
-                $snapshot = PriceSnapshot::latestFor($position->symbol);
+                $snapshot = PriceSnapshot::latestFor($position->ibkr_con_id);
 
                 if (! $snapshot || $snapshot->isStale()) {
                     return;
@@ -158,7 +158,7 @@ class EvaluateRulesAction
 
                 $stopLossPrice = $holdsSomething ? $rule->stopLossPrice(
                     $position,
-                    $rule->isTrailing() ? PriceSnapshot::peakFor($position->symbol, $position->enteredAt()) : null
+                    $rule->isTrailing() ? PriceSnapshot::peakFor($position->ibkr_con_id, $position->enteredAt()) : null
                 ) : null;
 
                 $stopLossHit = $stopLossPrice !== null && $price <= $stopLossPrice;

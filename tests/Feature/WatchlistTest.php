@@ -107,8 +107,8 @@ it('prices watchlist entries alongside positions', function (): void {
 
     app(SyncPricesAction::class)->handle();
 
-    expect((float) PriceSnapshot::latestFor('AAPL')->price)->toBe(118.40)
-        ->and((float) PriceSnapshot::latestFor('TSLA')->price)->toBe(183.10);
+    expect((float) PriceSnapshot::latestFor('265598')->price)->toBe(118.40)
+        ->and((float) PriceSnapshot::latestFor('76792991')->price)->toBe(183.10);
 });
 
 it('prices a watchlist entry even with no positions at all', function (): void {
@@ -118,7 +118,7 @@ it('prices a watchlist entry even with no positions at all', function (): void {
 
     app(SyncPricesAction::class)->handle();
 
-    expect(PriceSnapshot::where('symbol', 'TSLA')->count())->toBe(1);
+    expect(PriceSnapshot::where('symbol', 'TSLA')->sole()->ibkr_con_id)->toBe('76792991');
 });
 
 it('does not ask for the same contract twice when it is both held and watched', function (): void {
@@ -129,14 +129,14 @@ it('does not ask for the same contract twice when it is both held and watched', 
 
     app(SyncPricesAction::class)->handle();
 
-    expect(PriceSnapshot::where('symbol', 'AAPL')->count())->toBe(1);
+    expect(PriceSnapshot::where('symbol', 'AAPL')->sole()->ibkr_con_id)->toBe('265598');
 });
 
 it('shows the last price on the watchlist', function (): void {
     WatchlistItem::create(['symbol' => 'TSLA', 'ibkr_con_id' => '76792991', 'currency' => 'USD', 'market' => 'STK']);
 
     PriceSnapshot::create([
-        'symbol' => 'TSLA', 'price' => '183.10', 'currency' => 'USD',
+        'symbol' => 'TSLA', 'ibkr_con_id' => '76792991', 'price' => '183.10', 'currency' => 'USD',
         'source' => 'ibkr', 'fetched_at' => now(),
     ]);
 

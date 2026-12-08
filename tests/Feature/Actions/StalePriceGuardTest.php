@@ -33,6 +33,7 @@ function snapshotAgedMinutes(int $minutes): void
 {
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '115.00',
         'currency' => 'USD',
         'source' => 'ibkr',

@@ -9,6 +9,7 @@ function snapshotAgedDays(int $days): PriceSnapshot
 {
     return PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '100.00',
         'currency' => 'USD',
         'source' => 'ibkr',

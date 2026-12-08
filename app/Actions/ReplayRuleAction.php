@@ -27,7 +27,7 @@ class ReplayRuleAction
     public function handle(Position $position, Rule $rule): array
     {
         /** @var Collection<int, PriceSnapshot> $snapshots */
-        $snapshots = PriceSnapshot::where('symbol', $position->symbol)
+        $snapshots = PriceSnapshot::forContract($position->ibkr_con_id)
             ->orderBy('fetched_at')
             ->get();
 

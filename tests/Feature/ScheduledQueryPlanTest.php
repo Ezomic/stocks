@@ -35,7 +35,7 @@ it('uses an index to sweep expired price snapshots', function (): void {
         ->toContain('price_snapshots_fetched_at_index');
 });
 
-it('still uses the composite index for the latest price of one symbol', function (): void {
-    expect(queryPlan("select * from price_snapshots where symbol = 'AAPL' order by fetched_at desc limit 1"))
-        ->toContain('price_snapshots_symbol_fetched_at_index');
+it('uses the composite index for the latest price of one contract', function (): void {
+    expect(queryPlan("select * from price_snapshots where ibkr_con_id = '265598' order by fetched_at desc limit 1"))
+        ->toContain('price_snapshots_ibkr_con_id_fetched_at_index');
 });

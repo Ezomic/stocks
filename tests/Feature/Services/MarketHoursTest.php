@@ -136,7 +136,7 @@ it('does not place an order while the market is closed', function (): void {
     ]);
 
     PriceSnapshot::create([
-        'symbol' => 'AAPL', 'price' => '150.00', 'currency' => 'USD',
+        'symbol' => 'AAPL', 'ibkr_con_id' => '265598', 'price' => '150.00', 'currency' => 'USD',
         'source' => 'ibkr', 'fetched_at' => now(),
     ]);
 
@@ -162,7 +162,7 @@ it('places the order once the market is open', function (): void {
     $this->travelTo(atNewYork('2026-08-10 11:00'));
 
     PriceSnapshot::create([
-        'symbol' => 'AAPL', 'price' => '150.00', 'currency' => 'USD',
+        'symbol' => 'AAPL', 'ibkr_con_id' => '265598', 'price' => '150.00', 'currency' => 'USD',
         'source' => 'ibkr', 'fetched_at' => now(),
     ]);
 
@@ -185,7 +185,7 @@ it('still trades when the schedule is unknown, rather than freezing', function (
     ]);
 
     PriceSnapshot::create([
-        'symbol' => 'AAPL', 'price' => '150.00', 'currency' => 'USD',
+        'symbol' => 'AAPL', 'ibkr_con_id' => '265598', 'price' => '150.00', 'currency' => 'USD',
         'source' => 'ibkr', 'fetched_at' => now(),
     ]);
 
@@ -211,7 +211,7 @@ it('still alerts while the market is closed, since an alert places nothing', fun
     $this->travelTo(atNewYork('2026-08-10 03:00'));
 
     PriceSnapshot::create([
-        'symbol' => 'AAPL', 'price' => '150.00', 'currency' => 'USD',
+        'symbol' => 'AAPL', 'ibkr_con_id' => '265598', 'price' => '150.00', 'currency' => 'USD',
         'source' => 'ibkr', 'fetched_at' => now(),
     ]);
 

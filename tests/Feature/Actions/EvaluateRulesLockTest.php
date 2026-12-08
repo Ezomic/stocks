@@ -35,6 +35,7 @@ beforeEach(function (): void {
 
     PriceSnapshot::create([
         'symbol' => 'TSLA',
+        'ibkr_con_id' => '76792991',
         'price' => '170.00',
         'currency' => 'USD',
         'source' => 'ibkr',

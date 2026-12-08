@@ -120,6 +120,7 @@ it('describes the symbol, side, quantity, price and triggering rule', function (
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '118.40',
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -183,6 +184,7 @@ it('does not notify while rules are simply being evaluated without a trigger', f
 
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => '101.00',
         'currency' => 'USD',
         'source' => 'ibkr',

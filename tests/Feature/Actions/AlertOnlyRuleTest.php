@@ -45,6 +45,7 @@ function priceOf(string $price): void
 {
     PriceSnapshot::create([
         'symbol' => 'AAPL',
+        'ibkr_con_id' => '265598',
         'price' => $price,
         'currency' => 'USD',
         'source' => 'ibkr',
@@ -139,9 +140,9 @@ it('agrees with a trading rule about when a level is crossed', function (): void
         'stop_loss_pct' => '10.00', 'is_active' => true, 'cooldown_minutes' => 60,
     ]);
 
-    foreach (['ALRT', 'TRAD'] as $symbol) {
+    foreach (['ALRT' => '1', 'TRAD' => '2'] as $symbol => $conid) {
         PriceSnapshot::create([
-            'symbol' => $symbol, 'price' => '110.00', 'currency' => 'USD',
+            'symbol' => $symbol, 'ibkr_con_id' => $conid, 'price' => '110.00', 'currency' => 'USD',
             'source' => 'ibkr', 'fetched_at' => now(),
         ]);
     }
