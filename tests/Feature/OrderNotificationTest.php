@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Notification;
 beforeEach(function (): void {
     Http::preventStrayRequests();
     fakeIbkrAuth();
+    fakeMarketOpen();
     Notification::fake();
 
     $this->admin = User::factory()->create();

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Http;
 beforeEach(function (): void {
     Http::preventStrayRequests();
     fakeIbkrAuth();
+    fakeMarketOpen();
     Http::fake(['*' => Http::response([['order_id' => 'ORD-001']], 200)]);
 });
 

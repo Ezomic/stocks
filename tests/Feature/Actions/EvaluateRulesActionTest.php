@@ -14,6 +14,7 @@ use Tests\Support\IbkrFakeResponses;
 beforeEach(function (): void {
     Http::preventStrayRequests();
     fakeIbkrAuth();
+    fakeMarketOpen();
 });
 
 it('places a sell order when take-profit threshold is crossed', function (): void {

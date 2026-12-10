@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Services\MarketHours;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\ViewErrorBag;
@@ -31,6 +32,18 @@ function flashedError(string $field): string
  * Rule evaluation refuses to run without a live gateway session. Register this before any
  * other fake: Http::fake() merges stubs and the first matching pattern wins.
  */
+/**
+ * Rule evaluation treats hours it cannot read as a closed market, so a test about anything
+ * other than market hours has to say the venue is open.
+ */
+function fakeMarketOpen(): void
+{
+    $hours = Mockery::mock(MarketHours::class);
+    $hours->shouldReceive('isOpen')->andReturn(true);
+
+    app()->instance(MarketHours::class, $hours);
+}
+
 function fakeIbkrAuth(bool $authenticated = true): void
 {
     Http::fake([
