@@ -137,7 +137,7 @@ it('shows the challenge form when a login is pending', function (): void {
 it('enables two-factor from settings and confirms it with a code', function (): void {
     $user = User::factory()->create();
 
-    $this->actingAs($user)->post('/settings/two-factor')->assertRedirect(route('settings'));
+    $this->actingAs($user)->post('/settings/two-factor', ['password' => 'password'])->assertRedirect(route('settings'));
 
     $user->refresh();
 
@@ -155,7 +155,7 @@ it('enables two-factor from settings and confirms it with a code', function (): 
 it('does not confirm two-factor with a wrong code', function (): void {
     $user = User::factory()->create();
 
-    $this->actingAs($user)->post('/settings/two-factor');
+    $this->actingAs($user)->post('/settings/two-factor', ['password' => 'password']);
     $this->post('/settings/two-factor/confirm', ['code' => '000000'])
         ->assertSessionHasErrors('code');
 

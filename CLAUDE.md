@@ -159,7 +159,7 @@ The scheduler runs:
 | `POST /settings/sync-prices` | `SettingsController@syncPrices` | Manual trigger |
 | `POST /settings/evaluate-rules` | `SettingsController@evaluateRules` | Manual trigger |
 | `POST /settings/sync-orders` | `SettingsController@syncOrders` | Manual trigger |
-| `POST /settings/two-factor` | `TwoFactorController@store` | Begin 2FA enrolment |
+| `POST /settings/two-factor` | `TwoFactorController@store` | Begin 2FA enrolment; needs the password, refused while 2FA is on |
 | `POST /settings/two-factor/confirm` | `TwoFactorController@confirm` | Confirm with a TOTP code |
 | `POST /settings/two-factor/recovery-codes` | `TwoFactorController@recoveryCodes` | Regenerate; needs the password |
 | `POST /settings/two-factor/show-recovery-codes` | `TwoFactorController@showRecoveryCodes` | Reveal; needs the password |

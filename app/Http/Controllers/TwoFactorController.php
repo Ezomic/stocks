@@ -14,9 +14,18 @@ class TwoFactorController extends Controller
 {
     public function __construct(private readonly TwoFactorAuthenticator $authenticator) {}
 
-    public function store(Request $request): RedirectResponse
+    /**
+     * Starting over clears the confirmation, which turns the second factor off, so it costs
+     * the password and is refused while 2FA is on: turning it off is the explicit way out.
+     */
+    public function store(ConfirmPasswordRequest $request): RedirectResponse
     {
         $user = $this->user($request);
+
+        if ($user->hasTwoFactorEnabled()) {
+            return redirect()->route('settings')
+                ->with('error', 'Two-factor authentication is already on. Turn it off first to set it up again.');
+        }
 
         $user->forceFill([
             'two_factor_secret' => $this->authenticator->generateSecret(),

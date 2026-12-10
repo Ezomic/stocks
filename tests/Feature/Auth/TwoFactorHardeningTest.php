@@ -130,3 +130,39 @@ it('keeps a failed password out of the other forms error bag', function (): void
         ->assertSessionHasErrors('password', null, 'twoFactor')
         ->assertSessionDoesntHaveErrors('password');
 });
+
+it('refuses to start two-factor setup without the password', function (): void {
+    $user = User::factory()->create(['password' => 'correct-horse']);
+
+    $this->actingAs($user)
+        ->post('/settings/two-factor', ['password' => 'not-my-password'])
+        ->assertSessionHasErrors('password', null, 'twoFactor');
+
+    expect($user->fresh()->two_factor_secret)->toBeNull();
+});
+
+it('refuses to restart setup while two-factor is on, so a borrowed session cannot strip it', function (): void {
+    $user = enrolledUser();
+    $secret = $user->two_factor_secret;
+
+    $this->actingAs($user)
+        ->post('/settings/two-factor', ['password' => 'correct-horse'])
+        ->assertRedirect(route('settings'))
+        ->assertSessionHas('error');
+
+    $user->refresh();
+
+    expect($user->hasTwoFactorEnabled())->toBeTrue()
+        ->and($user->two_factor_secret)->toBe($secret);
+});
+
+it('lets an unconfirmed enrolment start over with the password', function (): void {
+    $user = enrolledUser(confirmed: false);
+    $secret = $user->two_factor_secret;
+
+    $this->actingAs($user)
+        ->post('/settings/two-factor', ['password' => 'correct-horse'])
+        ->assertRedirect(route('settings'));
+
+    expect($user->fresh()->two_factor_secret)->not->toBe($secret);
+});
